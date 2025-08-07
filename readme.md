@@ -1,6 +1,13 @@
 # Contact App – Monorepo Guide
 
-This repository contains a **backend** (Node.js + Express + TypeScript) and a **frontend** (React + Vite + TypeScript) for a simple contact management application.
+This repository contains a **backend** (Node.js + Express + TypeScript) and a **frontend** (React + Vite + TypeScript) for a simple contact management application.<br>
+It also has some technical questions & answers:
+
+- [Component + API Integration Design](./technical-questions/01-component-api-integration-design.md)
+- [Security Best Practices](./technical-questions/02-security-best-practices.md)
+- [Troubleshooting Scenario](./technical-questions/03-troubleshooting-scenario.md)
+- [Monorepo and CI/CD Strategy](./technical-questions/04-monorepo-cicd-strategy.md)
+
 
 ---
 
