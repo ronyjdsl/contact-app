@@ -6,7 +6,7 @@ export class ContactController {
     /**
      * Get contact by ID
      */
-    static getContactById = (req: Request, res: Response): void => {
+    static getContactById = async (req: Request, res: Response): Promise<void> => {
         const { id } = req.params;
 
         // Validate ID
@@ -20,7 +20,7 @@ export class ContactController {
         }
 
         // Find contact
-        const contact = ContactService.findById(id);
+        const contact = await ContactService.findById(id);
         if (!contact) {
             const response: ApiResponse<null> = {
                 success: false,

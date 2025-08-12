@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { ContactState } from '../types';
 import { ContactService } from '../services/contactService';
 
@@ -9,7 +9,7 @@ export const useContact = (contactId: string | undefined): ContactState & { refe
         error: null,
     });
 
-    const fetchContact = async (id: string) => {
+    const fetchContact = useCallback(async (id: string) => {
         setState(prev => ({ ...prev, loading: true, error: null }));
 
         try {
@@ -26,7 +26,7 @@ export const useContact = (contactId: string | undefined): ContactState & { refe
                 error: error instanceof Error ? error.message : 'An unknown error occurred',
             });
         }
-    };
+    }, []);
 
     useEffect(() => {
         if (contactId) {
@@ -41,11 +41,11 @@ export const useContact = (contactId: string | undefined): ContactState & { refe
         }
     }, [contactId]);
 
-    const refetch = () => {
+    const refetch = useCallback(() => {
         if (contactId) {
             fetchContact(contactId);
         }
-    };
+    }, [contactId, fetchContact]);
 
     return {
         ...state,

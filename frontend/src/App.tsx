@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ContactDetail } from './components/ContactDetail';
+import { ContactDetail } from './components/contact/ContactDetail';
 import './App.css';
 
 function App() {

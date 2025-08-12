@@ -26,7 +26,11 @@ export class ContactService {
     /**
      * Find a contact by ID
      */
-    static findById(id: string): Contact | undefined {
+    static async findById(id: string): Promise<Contact | undefined> {
+        // Simulate async operation with 1-2 second delay
+        const delay = Math.random() * 1000 + 1000;
+        await new Promise(resolve => setTimeout(resolve, delay));
+        
         return mockContacts.find(contact => contact.id === id);
     }
 
